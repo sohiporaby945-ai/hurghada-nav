@@ -1,0 +1,20 @@
+# Gradle & Android build artifacts
+.gradle/
+build/
+app/build/
+local.properties
+*.apk
+*.aab
+*.keystore
+*.jks
+
+# Generated offline map asset (built by scripts/fetch_hurghada_map.py)
+app/src/main/assets/hurghada_map.bin
+
+# IDE files
+.idea/
+*.iml
+.DS_Store
+captures/
+.externalNativeBuild/
+.cxx/

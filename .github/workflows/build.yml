@@ -3,6 +3,8 @@ name: Build HurghadaNav APK
 on:
   push:
     branches: [ main ]
+  pull_request:
+    branches: [ main ]
   workflow_dispatch:
 
 jobs:
@@ -11,11 +13,26 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Unzip Project
-        run: unzip -o HurghadaNavMVP.zip
+      - name: Restore cached Hurghada Offline Map
+        id: cache-map
+        uses: actions/cache@v4
+        with:
+          path: app/src/main/assets/hurghada_map.bin
+          key: hurghada-map-${{ hashFiles('scripts/fetch_hurghada_map.py') }}
+          restore-keys: |
+            hurghada-map-
 
       - name: Fetch Hurghada Offline Map (OSM)
-        run: python3 scripts/fetch_hurghada_map.py
+        if: steps.cache-map.outputs.cache-hit != 'true'
+        run: |
+          if ! python3 scripts/fetch_hurghada_map.py; then
+            if [ -s app/src/main/assets/hurghada_map.bin ]; then
+              echo "Overpass fetch failed, falling back to previously cached hurghada_map.bin"
+            else
+              echo "No cached map available and Overpass fetch failed"
+              exit 1
+            fi
+          fi
 
       - name: Set up JDK 17
         uses: actions/setup-java@v4
@@ -28,11 +45,11 @@ jobs:
         with:
           gradle-version: '8.7'
 
-      - name: Build Debug APK
-        run: gradle assembleDebug --no-daemon
+      - name: Run Unit Tests & Build Debug APK
+        run: gradle testDebugUnitTest assembleDebug --no-daemon
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
-          name: hurghada-nav-mvp-apk
+          name: hurghada-nav-apk
           path: app/build/outputs/apk/debug/app-debug.apk

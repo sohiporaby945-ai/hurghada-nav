@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="@color/surface_dark"
+    android:orientation="vertical"
+    android:padding="16dp">
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="سجّل تنبيهات قصيرة بصوتك (ثانيتين لكل تنبيه) عشان متسمعش صوت جوجل الروبوتي:"
+        android:textColor="@color/text_secondary"
+        android:textSize="13sp" />
+
+    <Button
+        android:id="@+id/btnRecBump"
+        android:layout_width="match_parent"
+        android:layout_height="48dp"
+        android:layout_marginTop="12dp"
+        android:background="@drawable/bg_btn_dark"
+        android:text="🎙 سجّل: مطب قدامك"
+        android:textAllCaps="false"
+        android:textColor="@color/accent_amber" />
+
+    <Button
+        android:id="@+id/btnRecRight"
+        android:layout_width="match_parent"
+        android:layout_height="48dp"
+        android:layout_marginTop="8dp"
+        android:background="@drawable/bg_btn_dark"
+        android:text="🎙 سجّل: لف يمين"
+        android:textAllCaps="false"
+        android:textColor="@color/accent_cyan" />
+
+    <Button
+        android:id="@+id/btnRecLeft"
+        android:layout_width="match_parent"
+        android:layout_height="48dp"
+        android:layout_marginTop="8dp"
+        android:background="@drawable/bg_btn_dark"
+        android:text="🎙 سجّل: لف شمال"
+        android:textAllCaps="false"
+        android:textColor="@color/accent_cyan" />
+
+    <Button
+        android:id="@+id/btnRecArrived"
+        android:layout_width="match_parent"
+        android:layout_height="48dp"
+        android:layout_marginTop="8dp"
+        android:background="@drawable/bg_btn_dark"
+        android:text="🎙 سجّل: وصلت"
+        android:textAllCaps="false"
+        android:textColor="@color/accent_green" />
+
+    <Button
+        android:id="@+id/btnResetVoices"
+        android:layout_width="match_parent"
+        android:layout_height="44dp"
+        android:layout_marginTop="14dp"
+        android:background="@drawable/bg_btn_dark"
+        android:text="رجّع النغمات الافتراضية"
+        android:textAllCaps="false"
+        android:textColor="@color/accent_red" />
+</LinearLayout>
