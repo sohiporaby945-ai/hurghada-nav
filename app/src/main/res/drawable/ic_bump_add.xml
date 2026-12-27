@@ -1,0 +1,42 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="60dp"
+    android:height="60dp"
+    android:viewportWidth="64"
+    android:viewportHeight="64">
+
+    <!-- Subtle bounce arc above the speed bump for instant visual recognition -->
+    <path
+        android:fillColor="@android:color/transparent"
+        android:strokeColor="#12161C"
+        android:strokeWidth="2.4"
+        android:strokeLineCap="round"
+        android:pathData="M21,21 Q29,14 37,21" />
+
+    <!-- Bold Road + Speed Bump Hump Silhouette -->
+    <path
+        android:fillColor="#12161C"
+        android:pathData="M10,36 L18,36 C21.5,36 23.5,24 29,24 C34.5,24 36.5,36 40,36 L47,36 L47,41 L10,41 Z" />
+
+    <!-- Highlight stripe on the bump hump -->
+    <path
+        android:fillColor="@android:color/transparent"
+        android:strokeColor="#FFAB40"
+        android:strokeWidth="1.6"
+        android:strokeLineCap="round"
+        android:pathData="M24.5,34 C26,28.5 32,28.5 33.5,34" />
+
+    <!-- Bottom-right Plus Badge cleanly inside the same circle -->
+    <path
+        android:fillColor="#0D1218"
+        android:strokeColor="#FF9100"
+        android:strokeWidth="2.2"
+        android:pathData="M45,35 A10,10 0 1,0 45,55 A10,10 0 1,0 45,35 Z" />
+
+    <!-- Crisp White Plus Sign inside the bottom-right badge -->
+    <path
+        android:fillColor="@android:color/transparent"
+        android:strokeColor="#FFFFFF"
+        android:strokeWidth="2.8"
+        android:strokeLineCap="round"
+        android:pathData="M45,40.2 L45,49.8 M40.2,45 L49.8,45" />
+</vector>
